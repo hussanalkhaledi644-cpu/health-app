@@ -128,7 +128,7 @@ export const coachSVG = (mood = 'rest') => {
 <g fill="none" stroke-width="2.600"><path d="M78 262C76 276 76 290 76 304M229 261C230 274 231 288 230 304"/><path d="M84 238C92 256 128 258 147 243M153 243C172 258 212 256 222 236"/><path d="M150 214V242" stroke-width="2.200"/><path d="M150 256V300M128 276C134 279 140 279 145 277M155 277C160 279 166 279 172 276" stroke-width="1.800"/></g>
 <g fill="none"><path d="M78 262C75 252 73 246 69 241" stroke-width="2.600"/><path d="M229 261C229 252 231 245 235 239" stroke-width="2.600"/><path d="M267 200C267 208 263 213 256 216" stroke-width="2.600"/><path d="M124 208C131 212 137 214 142 214M176 208C169 212 163 214 158 214" stroke-width="1.800"/>
 <path d="M266 122c-2 6-1 11 2 14M281 121c-2 6-1 10 1 14M253 137c10 4 22 5 31 1 8-1 8 7 2 9-7 3-14 3-20 1" stroke-width="2.200"/></g>
-<path d="M259 158l33-3 4 13-34 3Z" fill="#7f8fd8" stroke-width="2.600"/>
+<path d="M264 166c5 3 11 3 16 1" fill="none" stroke-width="1.800"/>
 </g>
 <g stroke="#1a1220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <g class="ear"><path d="M118 62C92 44 84 10 98-8C120 4 138 30 138 56Z" fill="#a9653f" transform="translate(0 12)"/><path d="M117 60C102 44 96 22 101 10C114 20 126 38 128 56Z" fill="#e9a3a6" stroke-width="2" transform="translate(0 8)"/></g>
