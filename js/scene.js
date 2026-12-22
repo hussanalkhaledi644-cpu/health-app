@@ -114,7 +114,7 @@ export const coachSVG = (mood = 'rest') => {
     ? '<path d="M126 158c8 14 40 14 48 0-14 5-34 5-48 0Z" fill="#7c2338" stroke="#1a1220" stroke-width="2.600" stroke-linejoin="round"/><path d="M132 161c10 4 26 4 36 0l-3 5c-10 2-20 2-30 0Z" fill="#fff"/>'
     : mood === 'train' ? '<path d="M130 160c10 7 28 8 40-2" fill="none" stroke="#1a1220" stroke-width="3" stroke-linecap="round"/>'
     : '<path d="M132 162c12-3 24-3 36 0" fill="none" stroke="#1a1220" stroke-width="3" stroke-linecap="round"/>';
-  return `<svg viewBox="0 0 308 290" role="img" aria-label="Coach Skip, a tired kangaroo in a singlet, flexing one arm">
+  return `<svg viewBox="0 0 308 290" role="img" aria-label="Coach Skip, a tired kangaroo in a red headband, flexing one arm">
 <defs><pattern id="tex" width="256" height="256" patternUnits="userSpaceOnUse"><image href="icons/texture.png" width="256" height="256"/></pattern>
 <path id="rBody" d="M118 128C119 150 120 166 117 178C113 191 98 197 82 202C52 208 36 228 32 256C30 272 28 288 28 304H232C231 286 230 272 230 260C240 261 250 259 260 255C280 256 299 246 302 226C305 206 299 180 291 160L261 162C264 174 267 186 267 200C263 194 254 190 244 192C236 194 230 198 224 203C204 197 187 191 183 178C180 166 181 150 182 128Z"/>
 <path id="rFist" d="M260 166C250 156 250 142 253 134C252 124 260 120 266 122C270 116 278 117 281 121C288 118 294 124 293 130C299 134 298 150 291 164Z"/>
@@ -124,12 +124,12 @@ export const coachSVG = (mood = 'rest') => {
 <path d="M118 150C124 178 134 192 150 193C166 192 176 178 182 150V174C178 194 164 206 150 206C136 206 122 194 118 174Z" fill="#7f4630" opacity=".6"/>
 <path d="M230 258C242 259 252 257 260 253C278 253 294 244 299 226C298 240 288 250 262 254C250 258 240 260 230 259ZM234 204C242 197 252 196 259 201C250 200 242 203 236 210Z" fill="#cf8c5c"/>
 <g stroke="#1a1220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path d="M94 199C97 222 95 242 78 262C76 276 76 290 76 304H230C231 288 230 274 229 261C210 246 205 222 207 199L190 193C187 220 172 236 150 236C128 236 113 220 110 193Z" fill="#7f8fd8"/>
+<path d="M150 236C128 240 108 262 104 304H198C194 262 172 240 150 236Z" fill="#e6bf94" stroke="none"/>
+<g fill="none" stroke-width="2.600"><path d="M78 262C76 276 76 290 76 304M229 261C230 274 231 288 230 304"/><path d="M84 238C92 256 128 258 147 243M153 243C172 258 212 256 222 236"/><path d="M150 214V242" stroke-width="2.200"/><path d="M150 256V300M128 276C134 279 140 279 145 277M155 277C160 279 166 279 172 276" stroke-width="1.800"/></g>
 <g fill="none"><path d="M78 262C75 252 73 246 69 241" stroke-width="2.600"/><path d="M229 261C229 252 231 245 235 239" stroke-width="2.600"/><path d="M267 200C267 208 263 213 256 216" stroke-width="2.600"/><path d="M124 208C131 212 137 214 142 214M176 208C169 212 163 214 158 214" stroke-width="1.800"/>
 <path d="M266 122c-2 6-1 11 2 14M281 121c-2 6-1 10 1 14M253 137c10 4 22 5 31 1 8-1 8 7 2 9-7 3-14 3-20 1" stroke-width="2.200"/></g>
 <path d="M259 158l33-3 4 13-34 3Z" fill="#7f8fd8" stroke-width="2.600"/>
 </g>
-<g stroke="#39427f" stroke-width="2" stroke-linecap="round">${Array.from({length:7},(_,c)=>[0,1].map(r=>{const x=88+c*19+(r%2?9:0),y=254+r*18;return `<path d="M${x} ${y}l7 7m0-7l-7 7"/>`;}).join('')).join('')}</g>
 <g stroke="#1a1220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <g class="ear"><path d="M118 62C92 44 84 10 98-8C120 4 138 30 138 56Z" fill="#a9653f" transform="translate(0 12)"/><path d="M117 60C102 44 96 22 101 10C114 20 126 38 128 56Z" fill="#e9a3a6" stroke-width="2" transform="translate(0 8)"/></g>
 <path d="M182 62C208 44 216 10 202-8C180 4 162 30 162 56Z" fill="#a9653f" transform="translate(0 12)"/><path d="M183 60C198 44 204 22 199 10C186 20 174 38 172 56Z" fill="#e9a3a6" stroke-width="2" transform="translate(0 8)"/>
