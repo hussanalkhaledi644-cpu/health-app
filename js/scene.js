@@ -116,16 +116,18 @@ export const coachSVG = (mood = 'rest') => {
     : '<path d="M132 162c12-3 24-3 36 0" fill="none" stroke="#1a1220" stroke-width="3" stroke-linecap="round"/>';
   return `<svg viewBox="0 0 308 290" role="img" aria-label="Coach Skip, a tired kangaroo in a singlet, flexing one arm">
 <defs><pattern id="tex" width="256" height="256" patternUnits="userSpaceOnUse"><image href="icons/texture.png" width="256" height="256"/></pattern>
-<clipPath id="furClip"><use href="#rBody"/><use href="#rHead"/><use href="#rArm"/><use href="#rFist"/><use href="#rArmL"/></clipPath></defs>
+<path id="rBody" d="M118 128C119 150 120 166 117 178C113 191 98 197 82 202C52 208 36 228 32 256C30 272 28 288 28 304H232C231 286 230 272 230 260C240 261 250 259 260 255C280 256 299 246 302 226C305 206 299 180 291 160L261 162C264 174 267 186 267 200C263 194 254 190 244 192C236 194 230 198 224 203C204 197 187 191 183 178C180 166 181 150 182 128Z"/>
+<path id="rFist" d="M260 166C250 156 250 142 253 134C252 124 260 120 266 122C270 116 278 117 281 121C288 118 294 124 293 130C299 134 298 150 291 164Z"/>
+<clipPath id="furClip"><use href="#rBody"/><use href="#rFist"/><use href="#rHead"/></clipPath></defs>
+<g fill="#a9653f" stroke="#1a1220" stroke-width="6" stroke-linejoin="round"><use href="#rBody"/><use href="#rFist"/></g>
+<g fill="#a9653f"><use href="#rBody"/><use href="#rFist"/></g>
+<path d="M118 150C124 178 134 192 150 193C166 192 176 178 182 150V174C178 194 164 206 150 206C136 206 122 194 118 174Z" fill="#7f4630" opacity=".6"/>
+<path d="M230 258C242 259 252 257 260 253C278 253 294 244 299 226C298 240 288 250 262 254C250 258 240 260 230 259ZM234 204C242 197 252 196 259 201C250 200 242 203 236 210Z" fill="#cf8c5c"/>
 <g stroke="#1a1220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<path id="rArmL" d="M82 208C54 214 40 236 34 262L28 300H84L96 250Z" fill="#a9653f"/>
-<path id="rArm" d="M214 206C228 192 252 190 262 204C266 208 268 206 268 200C268 186 264 174 262 160L290 158C298 178 304 206 300 226C296 246 276 252 258 250C242 256 226 258 208 254Z" fill="#a9653f"/>
-<path id="rFist" d="M260 162C250 154 250 142 253 134C252 124 260 120 266 122C270 116 278 117 281 121C288 118 294 124 293 130C299 134 298 150 290 160Z" fill="#a9653f"/>
-<path d="M266 122c-2 6-1 11 2 14M281 121c-2 6-1 10 1 14M253 137c10 4 22 5 31 1 8-1 8 7 2 9-7 3-14 3-20 1" fill="none" stroke-width="2.200"/>
-<path d="M260 158l31-3 4 13-33 3Z" fill="#7f8fd8" stroke-width="2.400"/>
-<path d="M268 200c-1 8-5 13-12 16" fill="none" stroke-width="2.400"/>
-<path id="rBody" d="M116 176C112 194 92 202 72 212C62 240 66 270 66 300H234C234 270 238 240 228 212C208 202 188 194 184 176Z" fill="#a9653f"/>
-<path d="M98 200C104 226 122 240 150 240C178 240 196 226 202 200L218 207C216 240 226 262 226 300H74C74 262 84 240 82 207Z" fill="#7f8fd8"/>
+<path d="M94 199C97 222 95 242 78 262C76 276 76 290 76 304H230C231 288 230 274 229 261C210 246 205 222 207 199L190 193C187 220 172 236 150 236C128 236 113 220 110 193Z" fill="#7f8fd8"/>
+<g fill="none"><path d="M78 262C75 252 73 246 69 241" stroke-width="2.600"/><path d="M229 261C229 252 231 245 235 239" stroke-width="2.600"/><path d="M267 200C267 208 263 213 256 216" stroke-width="2.600"/><path d="M124 208C131 212 137 214 142 214M176 208C169 212 163 214 158 214" stroke-width="1.800"/>
+<path d="M266 122c-2 6-1 11 2 14M281 121c-2 6-1 10 1 14M253 137c10 4 22 5 31 1 8-1 8 7 2 9-7 3-14 3-20 1" stroke-width="2.200"/></g>
+<path d="M259 158l33-3 4 13-34 3Z" fill="#7f8fd8" stroke-width="2.600"/>
 </g>
 <g stroke="#39427f" stroke-width="2" stroke-linecap="round">${Array.from({length:7},(_,c)=>[0,1].map(r=>{const x=88+c*19+(r%2?9:0),y=254+r*18;return `<path d="M${x} ${y}l7 7m0-7l-7 7"/>`;}).join('')).join('')}</g>
 <g stroke="#1a1220" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -135,7 +137,6 @@ export const coachSVG = (mood = 'rest') => {
 </g>
 <path d="M150 112C136 112 124 126 122 146C122 170 136 181 150 181C164 181 178 170 178 146C176 126 164 112 150 112Z" fill="#e6bf94"/>
 <g clip-path="url(#furClip)"><rect width="308" height="290" fill="url(#tex)" opacity=".6"/></g>
-<path d="M98 200C104 226 122 240 150 240C178 240 196 226 202 200" fill="none" stroke="#1a1220" stroke-width="3"/>
 ${eye(125, 1)}${eye(175, -1)}
 <path d="M103 72C120 58 180 58 197 72L198 60C180 44 120 44 102 60Z" fill="#d8344a" stroke="#1a1220" stroke-width="3" stroke-linejoin="round"/>
 <path d="M134 128C136 118 164 118 166 128C166 138 156 144 150 144C144 144 134 138 134 128Z" fill="#2a1a24" stroke="#1a1220" stroke-width="2.600"/><path d="M140 126c3-3 8-4 12-3" stroke="#8d7a8a" stroke-width="2.200" fill="none" stroke-linecap="round"/>
