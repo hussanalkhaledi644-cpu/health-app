@@ -24,6 +24,7 @@ npm test
 | --- | --- |
 | `js/program.js` | Exercises, sessions, swaps, progression rules |
 | `js/scene.js` | The background, its colours through the day, and Coach Skip |
+| `js/figures.js` | Stick figure diagrams, drawn from joint angles and checked against the public domain [free-exercise-db](https://github.com/yuhonas/free-exercise-db) photos |
 | `js/app.js` | Screens, logging, rest timer |
 | `js/store.js` | Saving, loading and checking backups |
 | `tools/icon.svg` | App icon source. Rebuild the images with `node tools/render-icons.cjs` |

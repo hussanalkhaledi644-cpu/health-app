@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { EXERCISES, SESSIONS, ORDER, minutes, weeklySets, blockWeek, isLight, advice, monday } from '../js/program.js';
 import { clean, blank, lastFor } from '../js/store.js';
+import { hasFigure, figure } from '../js/figures.js';
 import { paletteAt } from '../js/scene.js';
 
 test('every exercise and swap exists, and none is leg work or risky for the back', () => {
@@ -25,4 +26,11 @@ test('offline file list matches the files on disk', () => {
   const sw = fs.readFileSync('sw.js', 'utf8'), list = [...sw.match(/FILES = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(f => f !== './');
   for (const f of list) assert.ok(fs.existsSync(f), f);
   for (const d of ['js','css','icons']) for (const f of fs.readdirSync(d)) assert.ok(list.includes(`${d}/${f}`), f);
+});
+test('every exercise has a two-frame figure that stays inside its frame', () => {
+  for (const id of Object.keys(EXERCISES)) {
+    assert.ok(hasFigure(id), id);
+    const svg = figure(id, EXERCISES[id].name); assert.equal(svg.match(/<svg/g).length, 2); assert.doesNotMatch(svg, /NaN|undefined/);
+    for (const [, d] of svg.matchAll(/ d="M([\d. L-]+)"/g)) for (const pt of d.split('L')) { const [x, y] = pt.trim().split(' ').map(Number); assert.ok(x >= 1 && x <= 159 && y >= 1 && y <= 145, `${id} ${pt}`); }
+  }
 });

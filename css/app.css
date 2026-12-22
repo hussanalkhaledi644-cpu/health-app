@@ -108,6 +108,11 @@ details[open] > summary::after { content: '–'; }
 .prose > * + * { margin-top: 10px; } .prose ul { padding-left: 20px; margin-bottom: 0; } .prose li + li { margin-top: 5px; }
 .prose a { color: var(--accent); }
 .swaps { display: grid; gap: 8px; }
+/* Always on paper, day or night, so the black figure stays readable. */
+.fig { margin: 0 0 4px; display: grid; grid-template-columns: 1fr 1fr; background: #fffdf5; color: #241a2c; border: 2px solid var(--line); border-radius: 10px; padding: 8px; }
+.fig > div { padding: 0 4px; border-left: 1.500px solid transparent; } .fig > div + div { border-left-color: #dccdb4; }
+.fig svg { display: block; width: 100%; } .fig p { font-size: 14px; line-height: 1.25; padding: 4px 4px 0; } .fig p b { color: #3558d4; }
+.fig figcaption { grid-column: 1 / -1; font-size: 13px; color: #65586c; padding: 6px 4px 0; }
 
 select, .field { height: 46px; border: 2px solid var(--line); border-radius: 10px; background: var(--well); padding: 0 12px; font-size: 16px; font-weight: 600; }
 .addw { display: grid; grid-template-columns: 1fr auto; gap: 10px; } .addw .field { width: 100%; min-width: 0; font-size: 18px; }

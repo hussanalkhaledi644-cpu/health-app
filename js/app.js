@@ -1,5 +1,6 @@
 import { EXERCISES as EX, SESSIONS, ORDER, CARDIO_MIN, BLOCK_WEEKS, setsFor, minutes, iso, parse, addDays, monday, blockWeek, isLight, advice, weeklySets } from './program.js';
 import { load, save, clean, lastFor } from './store.js';
+import { figure } from './figures.js';
 import { sceneSVG, coachSVG, applyTime, partOfDay } from './scene.js';
 
 const $ = s => document.querySelector(s), view = $('#view');
@@ -90,7 +91,7 @@ function moveCard(i) {
   return `<section class="card ${all ? 'finished' : ''}" id="m${i}"><div><h2>${ex.name}</h2><p class="meta">${e.rows.length} sets of ${range(m, e.ex)}${ex.per ? ' each side' : ''}, rest ${m.rest} sec. ${ex.kit}.</p></div>
     <p class="hint">${advice(m, e.ex, last, a.light)}</p>
     <div>${setRows(i, m, e, last)}</div>
-    <details data-id="${id}" ${open.has(id) ? 'open' : ''}><summary>How to, or swap it</summary><div class="swaps"><p>${ex.cue}</p><p class="meta">Machine taken? These are back-friendly too:</p>${options.map(o => `<button class="btn" data-act="swap" data-i="${i}" data-o="${o}">${EX[o].name}</button>`).join('')}</div></details></section>`;
+    <details data-id="${id}" ${open.has(id) ? 'open' : ''}><summary>Show me how, or swap it</summary><div class="swaps">${figure(e.ex, ex.name)}<p>${ex.cue}</p><p class="meta">Machine taken? These are back-friendly too:</p>${options.map(o => `<button class="btn" data-act="swap" data-i="${i}" data-o="${o}">${EX[o].name}</button>`).join('')}</div></details></section>`;
 }
 function viewSession() {
   const a = state.active, s = SESSIONS[a.session], p = progress(a);

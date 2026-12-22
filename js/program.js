@@ -20,7 +20,7 @@ export const EXERCISES = {
   pushBar:    { name: 'Bar triceps pushdown', kit: 'Cable', cue: 'Stand tall, elbows still, full lockout.' },
   ohExt:      { name: 'Seated overhead cable extension', kit: 'Cable, upright bench', cue: 'Back against an upright bench. Let the elbows bend fully, ribs down, no arching.' },
   triMach:    { name: 'Machine triceps extension', kit: 'Machine', cue: 'Upper arms flat on the pad. Control the stretch.' },
-  crossTri:   { name: 'Cross-body cable extension', kit: 'Cable', per: 'side', cue: 'Cable at shoulder height, no handle. Straighten the arm down and across.' },
+  crossTri:   { name: 'Cross-body cable extension', kit: 'Cable', per: 'side', cue: 'Cable at shoulder height, no handle. Start with your hand near the far shoulder, then straighten the arm down and out to your side.' },
   pulldown:   { name: 'Lat pulldown', kit: 'Cable machine', cue: 'Thighs locked under the pad. Pull the elbows to your back pockets. Do not lean back to move the weight.' },
   pullNeut:   { name: 'Neutral-grip pulldown', kit: 'Cable machine', cue: 'Palms facing each other. Chest up, elbows down in front of you.' },
   pullup:     { name: 'Pull-up', kit: 'Bar or assisted machine', cue: 'Record added weight, or 0 for bodyweight. Use the assisted machine if you cannot reach the lower number. Step down, do not drop.' },

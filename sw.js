@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION whenever any listed file changes.
-const VERSION = 'swollywoo-5';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/program.js', 'js/scene.js', 'js/store.js',
+const VERSION = 'swollywoo-6';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/figures.js', 'js/program.js', 'js/scene.js', 'js/store.js',
   'fonts/cabin-latin-wght-normal.woff2', 'fonts/londrina-solid-latin-400-normal.woff2', 'fonts/londrina-solid-latin-900-normal.woff2',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/texture.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
