@@ -29,6 +29,6 @@ npm test
 | `js/store.js` | Saving, loading and checking backups |
 | `tools/icon.svg` | App icon source. Rebuild the images with `node tools/render-icons.cjs` |
 
-After changing any file the app loads, raise `VERSION` in `sw.js` so installed copies update.
+After changing any file the app loads, raise `VERSION` in both `sw.js` and `js/app.js`. Installed copies check for a new version each time they are opened and update themselves, or ask first if a session is open.
 
 The artwork is original, inspired by the look of BoJack Horseman. Fonts are Londrina Solid and Cabin, under the licences in `fonts/`.

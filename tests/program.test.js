@@ -34,3 +34,6 @@ test('every exercise has a two-frame figure that stays inside its frame', () => 
     for (const [, d] of svg.matchAll(/ d="M([\d. L-]+)"/g)) for (const pt of d.split('L')) { const [x, y] = pt.trim().split(' ').map(Number); assert.ok(x >= 1 && x <= 159 && y >= 1 && y <= 145, `${id} ${pt}`); }
   }
 });
+test('the app and its offline worker carry the same version', () => {
+  assert.equal(fs.readFileSync('sw.js', 'utf8').match(/swollywoo-(\d+)'/)[1], fs.readFileSync('js/app.js', 'utf8').match(/const VERSION = (\d+)/)[1]);
+});

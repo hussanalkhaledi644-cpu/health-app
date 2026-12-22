@@ -3,6 +3,7 @@ import { load, save, clean, lastFor } from './store.js';
 import { figure } from './figures.js';
 import { sceneSVG, coachSVG, applyTime, partOfDay } from './scene.js';
 
+const VERSION = 7; // keep in step with sw.js
 const $ = s => document.querySelector(s), view = $('#view');
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 let state = load(), tab = 'today', open = new Set(), preview = null, rest = null, lift = null, finished = null, audio = null, lock = null;
@@ -149,7 +150,7 @@ function viewProgress() {
     ${ws.length ? `<details data-id="wt" ${open.has('wt')?'open':''}><summary>All weigh-ins</summary><table><tr><th>Date</th><th>Weight</th></tr>${[...ws].reverse().map(w => `<tr><td>${nice(w.date)}</td><td>${kg(w.kg)}</td></tr>`).join('')}</table></details>` : ''}</section>
   <section class="card"><h2>Lifts</h2>${ids.length ? `<select data-act="lift" aria-label="Exercise" style="width:100%">${ids.map(id => `<option value="${id}" ${id===lift?'selected':''}>${EX[id].name}</option>`).join('')}</select><table><tr><th>Date</th><th>Best set</th></tr>${used[lift].slice(-8).reverse().map(u => `<tr><td>${nice(u.date)}</td><td>${fmt(u.b, lift)}</td></tr>`).join('')}</table>` : '<p class="meta">Your best set for each exercise shows up here after you finish a session.</p>'}</section>
   <section class="card"><h2>Sky</h2><p class="meta" id="skytext">${preview === null ? 'Following the clock. Drag to see the rest of the day.' : `Showing ${label}`}</p><input type="range" min="0" max="23.75" step="0.25" value="${hourNow()}" data-act="sky" aria-label="Preview time of day"><button class="btn" data-act="skyreset">Follow the clock</button></section>
-  <section class="card"><h2>Backup</h2><p class="meta">Your log is stored only on this phone. Save a copy now and then, because deleting the app deletes it.</p><button class="btn" data-act="export">Save a backup</button><button class="btn" data-act="import">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden></section>`;
+  <section class="card"><h2>Backup</h2><p class="meta">Your log is stored only on this phone. Save a copy now and then, because deleting the app deletes it. App version ${VERSION}.</p><button class="btn" data-act="export">Save a backup</button><button class="btn" data-act="import">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden></section>`;
 }
 
 /* ---------- render ---------- */
@@ -271,4 +272,31 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { lo
 $('#scene').innerHTML = sceneSVG();
 applyTime(hourNow()); render(); setInterval(tickClock, 500);
 navigator.storage?.persist?.();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- updates ---------- */
+// Look for a new version on every open, including when iOS resumes the app without reloading it.
+// Reload straight away when that is harmless; mid-session or while typing, ask first.
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker, updating = !!sw.controller;
+  let checked = 0;
+  const apply = () => { sessionStorage.setItem('updated', '1'); location.reload(); };
+  acts.update = apply;
+  acts.later = () => { $('#update').hidden = true; };
+  const check = async () => {
+    if (Date.now() - checked < 30000) return;
+    checked = Date.now();
+    try { await (await sw.getRegistration())?.update(); } catch { checked = 0; /* offline, try next time */ }
+  };
+  sw.addEventListener('controllerchange', () => {
+    if (!updating) return; // first ever visit, nothing to replace
+    if (tab !== 'session' && tab !== 'done' && !document.activeElement?.matches('input, select')) return apply();
+    $('#update').innerHTML = '<p><b>Update ready.</b> Your logged sets are saved.</p><div><button class="btn small" data-act="later">Later</button><button class="btn small" data-act="update">Update now</button></div>';
+    $('#update').hidden = false;
+  });
+  sw.register('sw.js', { updateViaCache: 'none' }).then(check).catch(() => {});
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  addEventListener('pageshow', e => { if (e.persisted) check(); });
+  addEventListener('online', check);
+  setInterval(check, 30 * 60000);
+  if (sessionStorage.getItem('updated')) { sessionStorage.removeItem('updated'); toast('Updated to the latest version'); }
+}
